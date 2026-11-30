@@ -22,10 +22,10 @@ y =
 ## Input data
 | Parameter | Description | Requirement |
 |----------|------|--------|
-| a | Starting value of x | Number |
-| b | End value of x | Number, b ≥ a |
-| h | Step size | Number, h > 0 |
-| n | Loops limit | Integer, 2 ≤ n ≤ 10000 |
+| a | Starting value of x | Number, -1000 ≤ a ≤ 1000 |
+| b | End value of x | Number, b ≥ a, -1000 ≤ b ≤ 1000 |
+| h | Step size | Number, h > 0, gives at most 1000 results |
+| n | Loops limit | Integer, 2 ≤ n ≤ 1000 |
 
 The value x = 0 is not calculated (division by zero); an error message is written to the results file for it.
 
@@ -40,7 +40,7 @@ When entering data via the keyboard, the letter `q` cancels the input and return
 The file must be located in the same folder as the program and contain 4 numbers, each on a new line: a, b, h, n. Example: [input.txt](input.txt).
 
 ## Results
-A table of x and y values ​​is displayed in the console (for a very large number of results showing the first and last steps, as well as every 1000th step). All results are automatically saved to a file `results.txt`.
+A table of x and y values ​​is displayed in the console. All results are automatically saved to a file `results.txt`.
 
 ## Example of program work
 
