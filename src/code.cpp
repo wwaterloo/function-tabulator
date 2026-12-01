@@ -1,5 +1,4 @@
-// Lab 3: git demonstration
-
+#define NOMINMAX
 #include <iostream>
 #include <cmath>
 #include <limits>
@@ -10,6 +9,10 @@
 #include <iomanip>
 
 using namespace std;
+
+const double MAX_ABS = 1000.0;     // |a| і |b| не можуть перевищувати це значення
+const double MAX_STEPS = 1000.0;   // максимальна кількість рядків результату (кроків)
+const double MAX_N = 1000.0;       // максимальне значення 'n' (від нього залежить час обчислень)
 
 // змінні для зберігання меж (a, b), кроку (h), кількості ітерацій (n) та стану програми
 double a, b, h, n_raw;
@@ -22,18 +25,32 @@ void clear_input() {
     cin.ignore((numeric_limits<streamsize>::max)(), '\n');
 }
 
-// перевірка всіх введених даних на логічні помилки
+// кількість кроків (рядків результату) для поточних a, b, h; повертає double, щоб уникнути переповнення
+double count_steps(double a_val, double b_val, double h_val) {
+    return floor((b_val - a_val) / h_val + 1e-9) + 1;
+}
+
+// перевірка всіх введених даних на логічні помилки (використовується для вводу з файлу)
 bool verify_all_data() {
+    if (!(fabs(a) <= MAX_ABS) || !(fabs(b) <= MAX_ABS)) {
+        cout << "Wrong data. 'a' and 'b' must be in range [-" << MAX_ABS << "; " << MAX_ABS << "]\n";
+        return false;
+    }
     if (a > b) {
         cout << "Wrong range. 'a' cannot be greater than 'b'\n";
         return false;
     }
-    if (h <= 0) {
+    if (!(h > 0)) {
         cout << "Wrong data. 'h' must be greater than 0 to avoid infinite loop. Please try again\n";
         return false;
     }
-    if (n_raw > 10000) {
-        cout << "Wrong data. The number is too large to process. Max 'n' is 10000\n";
+    if (count_steps(a, b, h) > MAX_STEPS) {
+        cout << "Wrong data. Too many results (" << count_steps(a, b, h) << "). Max is "
+            << MAX_STEPS << " steps. Increase 'h' or narrow the range\n";
+        return false;
+    }
+    if (!(n_raw <= MAX_N)) {
+        cout << "Wrong data. The number is too large to process. Max 'n' is " << MAX_N << "\n";
         return false;
     }
     if (n_raw != floor(n_raw) || n_raw < 2) {
@@ -43,8 +60,9 @@ bool verify_all_data() {
     return true;
 }
 
-// зчитування рядку, перевірка на 'q' для виходу та конвертування в число
-bool read_and_check(const string& prompt, double& target, const string& error_msg, bool check_range = false) {
+// зчитування рядку, перевірка на 'q' для виходу, конвертування в число та перевірка діапазону [lo; hi]
+bool read_and_check(const string& prompt, double& target, const string& error_msg,
+    double lo = -MAX_ABS, double hi = MAX_ABS, bool check_range = false) {
     string input_str;
     while (true) {
         cout << prompt;
@@ -61,6 +79,10 @@ bool read_and_check(const string& prompt, double& target, const string& error_ms
         stringstream ss(input_str);
         double temp_val;
         if (ss >> temp_val && ss.eof()) {
+            if (!(temp_val >= lo && temp_val <= hi)) { // також відсіює nan/inf
+                cout << "Wrong data. Value must be in range [" << lo << "; " << hi << "]. Please try again\n";
+                continue;
+            }
             if (check_range && a > temp_val) {
                 cout << "Wrong range. 'a' cannot be greater than 'b'. Please try again\n";
                 continue;
@@ -75,27 +97,41 @@ bool read_and_check(const string& prompt, double& target, const string& error_ms
 // покрокове введення даних користувачем з клавіатури з валідацією
 void input_from_keyboard() {
     cout << "\n---------- Keyboard Input -----------";
-    cout << "\n\n'b' must be ≥ 'a'. Step 'h' must be > 0. Argument limit 'n' must be an integer and ≥ 2.";
+    cout << "\n\n'a' and 'b' must be in range [-" << MAX_ABS << "; " << MAX_ABS << "], 'b' must be >= 'a'.";
+    cout << "\nStep 'h' must be > 0 and give at most " << MAX_STEPS << " results.";
+    cout << "\nArgument limit 'n' must be an integer in range [2; " << MAX_N << "].";
     cout << "\n(Type 'q' at any step to cancel and return to Main Menu)\n";
 
     cout << "\n|===================================|\n";
     if (!read_and_check("Enter 'a': ", a, "Wrong data. 'a' must be a number. Please try again\n")) return;
 
     cout << "|===================================|\n";
-    if (!read_and_check("Enter 'b' (must be greater than or equal to 'a'): ", b, "Wrong data. 'b' must be a number. Please try again\n", true)) return;
+    if (!read_and_check("Enter 'b' (must be greater than or equal to 'a'): ", b,
+        "Wrong data. 'b' must be a number. Please try again\n", -MAX_ABS, MAX_ABS, true)) return;
 
     cout << "|===================================|\n";
-    while (true) { // цикл для гарантії введення додатного кроку 'h'
-        if (!read_and_check("Enter 'h' (must be positive): ", h, "Wrong data. 'h' must be a number. Please try again\n")) return;
-        if (h > 0) break;
-        cout << "Wrong data. Step 'h' must be positive to avoid infinite loop. Try again\n";
+    while (true) { // цикл для гарантії введення додатного кроку 'h', який не дає забагато результатів
+        if (!read_and_check("Enter 'h' (must be positive): ", h, "Wrong data. 'h' must be a number. Please try again\n",
+            -numeric_limits<double>::max(), numeric_limits<double>::max())) return;
+        if (h <= 0) {
+            cout << "Wrong data. Step 'h' must be positive to avoid infinite loop. Try again\n";
+            continue;
+        }
+        double steps = count_steps(a, b, h);
+        if (steps > MAX_STEPS) {
+            cout << "Wrong data. This step gives too many results (" << steps << "). Max is "
+                << MAX_STEPS << ". Increase 'h' or narrow the range. Try again\n";
+            continue;
+        }
+        break;
     }
 
     cout << "|===================================|\n";
-    while (true) { // перевірка, що 'n' — це ціле число від 2 до 10000
-        if (!read_and_check("Enter 'n' (must be greater than or equal to 2): ", n_raw, "Wrong data. 'n' must be a number. Please try again\n")) return;
-        if (n_raw > 10000) {
-            cout << "The number is too large to process. Max 'n' is 10000. Please try again\n";
+    while (true) { // перевірка, що 'n' — це ціле число від 2 до MAX_N
+        if (!read_and_check("Enter 'n' (must be greater than or equal to 2): ", n_raw,
+            "Wrong data. 'n' must be a number. Please try again\n", -numeric_limits<double>::max(), numeric_limits<double>::max())) return;
+        if (n_raw > MAX_N) {
+            cout << "The number is too large to process. Max 'n' is " << MAX_N << ". Please try again\n";
             continue;
         }
         if (n_raw == floor(n_raw) && n_raw >= 2) {
@@ -153,10 +189,10 @@ void calculate_and_save_result() {
         outfile << "------------- Results ---------------\n\n";
     }
 
-    // налаштування виведення чисел у фіксованому форматі без десяткової частини
-    cout << fixed << setprecision(0);
+    // y виводиться у фіксованому форматі без десяткової частини 
+    cout << fixed;
     if (outfile.is_open()) {
-        outfile << fixed << setprecision(0);
+        outfile << fixed;
     }
 
     // виведення шапки таблиці в консоль
@@ -164,15 +200,20 @@ void calculate_and_save_result() {
     cout << "| " << setw(20) << left << "x" << " | " << setw(20) << left << "y" << " |\n";
     cout << "+----------------------+----------------------+\n";
 
-    // точний розрахунок кількості кроків, щоб уникнути нескінченного циклу
-    long long steps = static_cast<long long>(floor((b - a) / h)) + 1;
+    // точний розрахунок кількості кроків (вже гарантовано <= MAX_STEPS)
+    long long steps = static_cast<long long>(count_steps(a, b, h));
 
     for (long long step = 0; step < steps; ++step) {
         // точне обчислення x для поточного кроку
         double x = a + step * h;
 
-        if (x == 0) { // захист від ділення на нуль, якщо x = 0
-            if (outfile.is_open()) outfile << "x = 0, y = Error (division by zero)\n";
+        // x виводимо з 10 знаками після коми, щоб дробовий крок h не округлювався
+        ostringstream xs;
+        xs << setprecision(10) << x;
+
+        if (x == 0) { // захист від ділення на нуль, якщо x = 0 — рядок виводиться і в файл, і в консоль
+            if (outfile.is_open()) outfile << "x = " << xs.str() << ", y = Error (division by zero)\n";
+            cout << "| " << setw(20) << left << xs.str() << " | " << setw(20) << left << "Division by zero" << " |\n";
             continue;
         }
 
@@ -200,23 +241,22 @@ void calculate_and_save_result() {
             y = sum_val - 5 * x;
         }
 
-        // записуємо всі результати у файл без обмежень
+        // формуємо текст y один раз, щоб файл і консоль показували однакові результати
+        string ys;
         if (isinf(y)) {
-            if (outfile.is_open()) outfile << "x = " << x << ", y = [Result is too large (Infinity)]\n";
+            ys = "[Infinity]";
         }
         else {
-            if (outfile.is_open()) outfile << "x = " << x << ", y = " << y << "\n";
+            ostringstream yss;
+            yss << fixed << setprecision(0) << y;
+            ys = yss.str();
         }
 
-        // фільтр для консолі: виведення на екран лише кожного 1000-го кроку + початковий та кінцевий у вигляді таблиці
-        if (step == 0 || step == steps - 1 || step % 1000 == 0) {
-            if (isinf(y)) {
-                cout << "| " << setw(20) << left << x << " | " << setw(20) << left << "[Infinity]" << " |\n";
-            }
-            else {
-                cout << "| " << setw(20) << left << x << " | " << setw(20) << left << y << " |\n";
-            }
+        // виводимо КОЖЕН результат і у файл, і в консоль (без пропусків)
+        if (outfile.is_open()) {
+            outfile << "x = " << xs.str() << ", y = " << (isinf(y) ? "[Result is too large (Infinity)]" : ys) << "\n";
         }
+        cout << "| " << setw(20) << left << xs.str() << " | " << setw(20) << left << ys << " |\n";
     }
 
     // закриваємо рамку таблиці в консолі
@@ -235,7 +275,6 @@ int main() {
     SetConsoleCP(65001); // налаштування кодування UTF-8 для введення в консолі
     SetConsoleOutputCP(65001); // налаштування кодування UTF-8 для виведення в консолі (підтримка укр. мови та символів)
     int choice;
-    cout << "Laboratory work 3\n\n";
     cout << "|====================================|\n";
     cout << "|         FUNCTION TABULATOR         |\n";
     cout << "|====================================|\n\n";
@@ -243,7 +282,9 @@ int main() {
     cout << "This software computes an advanced math algorithm with deep nested loops.\n\n";
     cout << "--- IMPORTANT USER INSTRUCTIONS & FILE FORMAT RULES ---\n\n";
     cout << "1. Inputs via keyboard are real-time bulletproof validated (prevents crashes).\n";
-    cout << "2. 'b' must be ≥ 'a'. Step 'h' must be > 0. Argument limit 'n' must be an integer and ≥ 2.\n";
+    cout << "2. 'a' and 'b' must be in range [-" << MAX_ABS << "; " << MAX_ABS << "], 'b' must be >= 'a'.\n";
+    cout << "   Step 'h' must be > 0 and give at most " << MAX_STEPS << " results.\n";
+    cout << "   Argument limit 'n' must be an integer in range [2; " << MAX_N << "].\n";
     cout << "3. Avoid inputs that contain x = 0 to bypass division-by-zero errors.\n";
     cout << "4. At any input stage, type 'q' to cancel and return to Main Menu. Type any letter in other cases to return.\n";
     cout << "5. IF USING FILE INPUT:\n";
@@ -294,5 +335,3 @@ int main() {
     return 0;
 }
 
-// Hi
-//David is good developer
