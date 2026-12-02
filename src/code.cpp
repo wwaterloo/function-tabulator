@@ -1,3 +1,4 @@
+// David is good developer
 
 #include <iostream>
 #include <cmath>
