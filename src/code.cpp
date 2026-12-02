@@ -1,4 +1,3 @@
-// Lab 3: git demonstration
 
 #include <iostream>
 #include <cmath>
