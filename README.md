@@ -71,11 +71,12 @@ A table of x and y values ​​is displayed in the console (for very big amount
 ## Reports
 - [Lab. №1](docs/reports/Report_Sokurenko_226e_Lab1.docx)
 - [Lab. №2](docs/reports/Report_Sokurenko_226e_Lab2.docx)
+- [Lab. №3](docs/reports/Report_Sokurenko_226e_Lab3.docx)
 
 ## Assembly and startup
 The program uses `Windows.h`, so it runs on Windows (Visual Studio or MinGW):
 ```
-g++ src/main.cpp -o tabulator.exe
+g++ src/code.cpp -o tabulator.exe
 tabulator.exe
 ```
 
