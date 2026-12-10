@@ -76,7 +76,7 @@ A table of x and y values ​​is displayed in the console. All results are aut
 ## Assembly and startup
 The program uses `Windows.h`, so it runs on Windows (Visual Studio or MinGW):
 ```
-g++ src/main.cpp -o tabulator.exe
+g++ src/code.cpp -o tabulator.exe
 tabulator.exe
 ```
 
