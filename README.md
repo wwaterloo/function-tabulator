@@ -22,10 +22,10 @@ y =
 ## Input data
 | Parameter | Description | Requirement |
 |----------|------|--------|
-| a | Starting value of x | Number |
-| b | End value of x | Number, b ≥ a |
-| h | Step size | Number, h > 0 |
-| n | Loops limit | Integer, 2 ≤ n ≤ 10000 |
+| a | Starting value of x | Number, -1000 ≤ a ≤ 1000 |
+| b | End value of x | Number, b ≥ a, -1000 ≤ b ≤ 1000 |
+| h | Step size | Number, h > 0, gives at most 1000 results |
+| n | Loops limit | Integer, 2 ≤ n ≤ 1000 |
 
 The value x = 0 is not calculated (division by zero); an error message is written to the results file for it.
 
@@ -41,7 +41,6 @@ The file must be located in the same folder as the program and contain 4 numbers
 
 ## Results
 Every step of the range is shown in the table in the console (at most 1000 steps). All results are automatically saved to a file `results.txt`.
-
 ## Example of program work
 
 ### Keyboard input
