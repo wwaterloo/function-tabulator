@@ -46,8 +46,9 @@ Performed automatically as part of UC1 ("include" relationship).
 **Validation rules:**
 - a, b, h, n are numbers;
 - b ≥ a;
-- h > 0;
-- -1000 ≤ a ≤ 1000, -1000 ≤ b ≤ 1000, b ≥ a, h > 0 with at most 1000 results, n is an integer and 2 ≤ n ≤ 1000.
+- h > 0 with at most 1000 results;
+- n is an integer and 2 ≤ n ≤ 1000;
+- -1000 ≤ a ≤ 1000, -1000 ≤ b ≤ 1000.
 
 **Extension:** if at least one rule is violated, "Print Error if incorrect" is executed, i.e. the program displays an error message.
 
