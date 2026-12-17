@@ -1,7 +1,7 @@
 # Function Tabulator
 
 A C++ console application that tabulates a piecewise-defined function over the interval [a, b] with a step size of h using Formula.
-The project includes source code, UML and Use Case diagrams, a flowchart, usage scenarios, and reports for laboratory assignments 1, 2 and 3.
+The project includes source code, UML and Use Case diagrams, a flowchart, usage scenarios, and reports for laboratory assignments 1-5.
 
 ## Author
 - Student: Sokurenko David
