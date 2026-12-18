@@ -72,6 +72,7 @@ Every step of the range is shown in the table in the console (at most 1000 steps
 - [Lab. №2](docs/reports/Report_Sokurenko_226e_Lab2.docx)
 - [Lab. №3](docs/reports/Report_Sokurenko_226e_Lab3.docx)
 - [Lab. №4](docs/reports/Report_Sokurenko_226e_Lab4.docx)
+- [Lab. №5](docs/reports/Report_Sokurenko_226e_Lab5.docx)
   
 - [SRS (Wiki)](https://github.com/wwaterloo/function-tabulator/wiki)
 
