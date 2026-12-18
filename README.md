@@ -1,7 +1,7 @@
 # Function Tabulator
 
 A C++ console application that tabulates a piecewise-defined function over the interval [a, b] with a step size of h using Formula.
-The project includes source code, UML and Use Case diagrams, a flowchart, usage scenarios, and reports for laboratory assignments 1 and 2.
+The project includes source code, UML and Use Case diagrams, a flowchart, usage scenarios, and reports for laboratory assignments 1, 2 and 3.
 
 ## Author
 - Student: Sokurenko David
@@ -22,10 +22,10 @@ y =
 ## Input data
 | Parameter | Description | Requirement |
 |----------|------|--------|
-| a | Starting value of x | Number |
-| b | End value of x | Number, b ≥ a |
-| h | Step size | Number, h > 0 |
-| n | Loops limit | Integer, 2 ≤ n ≤ 10000 |
+| a | Starting value of x | Number, -1000 ≤ a ≤ 1000 |
+| b | End value of x | Number, b ≥ a, -1000 ≤ b ≤ 1000 |
+| h | Step size | Number, h > 0, gives at most 1000 results |
+| n | Loops limit | Integer, 2 ≤ n ≤ 1000 |
 
 The value x = 0 is not calculated (division by zero); an error message is written to the results file for it.
 
@@ -40,8 +40,7 @@ When entering data via the keyboard, the letter `q` cancels the input and return
 The file must be located in the same folder as the program and contain 4 numbers, each on a new line: a, b, h, n. Example: [input.txt](input.txt).
 
 ## Results
-A table of x and y values ​​is displayed in the console (for very big amount of results showing the first and last steps, as well as every 1000th step). All results are automatically saved to a file `results.txt`.
-
+Every step of the range is shown in the table in the console (at most 1000 steps). All results are automatically saved to a file `results.txt`.
 ## Example of program work
 
 ### Keyboard input
@@ -71,11 +70,13 @@ A table of x and y values ​​is displayed in the console (for very big amount
 ## Reports
 - [Lab. №1](docs/reports/Report_Sokurenko_226e_Lab1.docx)
 - [Lab. №2](docs/reports/Report_Sokurenko_226e_Lab2.docx)
+- [Lab. №3](docs/reports/Report_Sokurenko_226e_Lab3.docx)
+- [SRS (Wiki)](https://github.com/wwaterloo/function-tabulator/wiki)
 
 ## Assembly and startup
 The program uses `Windows.h`, so it runs on Windows (Visual Studio or MinGW):
 ```
-g++ src/main.cpp -o tabulator.exe
+g++ src/code.cpp -o tabulator.exe
 tabulator.exe
 ```
 
