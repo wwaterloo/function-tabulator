@@ -26,7 +26,7 @@ Actor: **Student** (the user of the program).
 
 **Alternative flows:**
 - 2a. The value is not a number: the program displays "Wrong data" and asks for this value again.
-- 2b. b < a, h ≤ 0, n is not an integer, n < 2 or n > 10000: the program displays an error message and asks for the value again.
+- 2b. a or b outside [-1000; 1000], b < a, h ≤ 0, more than 1000 results, n is not an integer, n < 2 or n > 1000: the program displays an error message and asks for the value again.
 - 2c. The user enters `q`: the input is cancelled and the program returns to the main menu.
 
 ### UC1.2. Input from File
@@ -47,7 +47,7 @@ Performed automatically as part of UC1 ("include" relationship).
 - a, b, h, n are numbers;
 - b ≥ a;
 - h > 0;
-- n is an integer and 2 ≤ n ≤ 10000.
+- -1000 ≤ a ≤ 1000, -1000 ≤ b ≤ 1000, b ≥ a, h > 0 with at most 1000 results, n is an integer and 2 ≤ n ≤ 1000.
 
 **Extension:** if at least one rule is violated, "Print Error if incorrect" is executed, i.e. the program displays an error message.
 
@@ -68,7 +68,7 @@ Performed automatically as part of UC1 ("include" relationship).
 - 2b. The result is too large (infinity): it is marked as Infinity in the table and in the file.
 
 ### UC2.1. Show result from each step
-The program displays a table of x and y in the console. To avoid overloading the screen, only the first step, the last step and every 1000th step are shown.
+The program displays a table of x and y in the console. Every step is shown in the table; the number of steps is limited to 1000 to avoid overloading the screen.
 
 ### UC2.2. Save result in file
 The program writes all results to `results.txt` and notifies the user. Each new calculation overwrites the file.
